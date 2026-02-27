@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Frutas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .search-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 8px;
+            background: #e9e9e9;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        li.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <h2>Pesquisa de Frutas 🍎</h2>
+        <input type="text" id="searchInput" onkeyup="searchFruit()" placeholder="Digite o nome da fruta...">
+        
+        <ul id="fruitList">
+            <li>Maçã</li>
+            <li>Banana</li>
+            <li>Laranja</li>
+            <li>Uva</li>
+            <li>Abacaxi</li>
+            <li>Manga</li>
+            <li>Morango</li>
+            <li>Melancia</li>
+            <li>Kiwi</li>
+            <li>Pera</li>
+        </ul>
+    </div>
+
+    <script>
+        function searchFruit() {
+            const input = document.getElementById("searchInput");
+            const filter = input.value.toLowerCase();
+            const ul = document.getElementById("fruitList");
+            const li = ul.getElementsByTagName("li");
+
+            for (let i = 0; i < li.length; i++) {
+                const txtValue = li[i].textContent || li[i].innerText;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    li[i].classList.remove("hidden");
+                } else {
+                    li[i].classList.add("hidden");
+                }
+            }
+        }
+    </script>
+
+</body>
+</html></body>
+</html>
